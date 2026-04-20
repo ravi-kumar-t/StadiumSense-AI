@@ -1,0 +1,77 @@
+{
+  "zones": [
+    {
+      "id": "gate-a",
+      "name": "Gate A (Main Entrance)",
+      "type": "Gate",
+      "density": 85,
+      "waitTimeMinutes": 25,
+      "x": 20,
+      "y": 80
+    },
+    {
+      "id": "gate-b",
+      "name": "Gate B",
+      "type": "Gate",
+      "density": 30,
+      "waitTimeMinutes": 5,
+      "x": 80,
+      "y": 80
+    },
+    {
+      "id": "concourse-west",
+      "name": "West Concourse",
+      "type": "Concourse",
+      "density": 65,
+      "waitTimeMinutes": 0,
+      "x": 20,
+      "y": 50
+    },
+    {
+      "id": "concourse-east",
+      "name": "East Concourse",
+      "type": "Concourse",
+      "density": 45,
+      "waitTimeMinutes": 0,
+      "x": 80,
+      "y": 50
+    },
+    {
+      "id": "food-court",
+      "name": "Central Food Court",
+      "type": "Amenities",
+      "density": 95,
+      "waitTimeMinutes": 40,
+      "x": 50,
+      "y": 50
+    },
+    {
+      "id": "exit-north",
+      "name": "North Exit",
+      "type": "Exit",
+      "density": 10,
+      "waitTimeMinutes": 2,
+      "x": 50,
+      "y": 20
+    },
+    {
+      "id": "exit-west",
+      "name": "West VIP Exit",
+      "type": "Exit",
+      "density": 20,
+      "waitTimeMinutes": 5,
+      "x": 10,
+      "y": 20
+    }
+  ],
+  "edges": [
+    { "source": "gate-a", "target": "concourse-west", "distanceBase": 5 },
+    { "source": "concourse-west", "target": "food-court", "distanceBase": 10 },
+    { "source": "concourse-west", "target": "exit-west", "distanceBase": 15 },
+    { "source": "gate-b", "target": "concourse-east", "distanceBase": 5 },
+    { "source": "concourse-east", "target": "food-court", "distanceBase": 10 },
+    { "source": "concourse-east", "target": "exit-north", "distanceBase": 25 },
+    { "source": "food-court", "target": "exit-north", "distanceBase": 10 },
+    { "source": "exit-west", "target": "exit-north", "distanceBase": 30 }
+  ]
+}
